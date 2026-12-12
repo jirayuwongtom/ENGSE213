@@ -48,10 +48,10 @@ plt.legend(fontsize=16 , loc='lower right')
 plt.tight_layout()
 
 # Bar Chart
-x = np.arange(len(models))
+x = np.arange(len(models)) * 1.5
 width = 0.25
 
-plt.figure(figsize=(12, 7))
+plt.figure(figsize=(16, 7))
 bar_tp = plt.bar(x - 1.5 * width , tp , width , label='TP' , color='blue')
 bar_fn = plt.bar(x - 0.5 * width , fn , width , label='FN' , color='pink')
 bar_fp = plt.bar(x + 0.5 * width , fp , width , label='FP' , color='red')
