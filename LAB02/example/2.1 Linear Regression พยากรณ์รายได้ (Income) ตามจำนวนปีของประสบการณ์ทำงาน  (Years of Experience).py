@@ -25,14 +25,14 @@ y = df['Income']
 model = LinearRegression()
 model.fit(x , y)
 
-# 4. วิเคราห์และแสดงผลลัพธ์ของโมเดล
-# 4.1 ทำนายคำในชุดข้อมูลเดิม
+# 4. วิเคราะห์และแสดงผลลัพธ์
+# 4.1 ทำนายค่าในชุดข้อมูลเดิม
 df['Predicted'] = model.predict(x)
 
 # 4.2 คำนวณความแม่นยำ
 r2 = r2_score(y, df['Predicted'])
 
-# 4.3 ตั้งค่าสัมประสิทธ์
+# 4.3 ดึงค่าสัมประสิทธิ์
 # Intercept (ค่าคงที่ c) : รายได้เริ่มต้นเมื่อประสบการณ์เป็น 0
 intercept = model.intercept_
 # Coefficient (ค่าความชัน m) : รายได้ที่เพิ่มขึ้นต่อ 1 ปีประสบการณ์
@@ -46,18 +46,18 @@ print(f"ค่าคงที่ (Intercept): {intercept:,.2f} บาท")
 
 # 5. แสดงผลกราฟ
 plt.figure(figsize=(10, 6))
-plt. scatter(x, y, color='blue', label='รายได้จริง ' , s=80, alpha=0.7)
+plt.scatter(x, y, color='blue', label='รายได้จริง ' , s=80, alpha=0.7)
 plt.plot(x, df['Predicted'], color='red', label=f'เส้นทำนาย (R2={r2:.4f})', linewidth=2)
 
 plt.xlabel('ประสบการณ์ทำงาน (ปี)', fontsize=14)
 plt.ylabel('รายได้ (บาท)', fontsize=14)
 plt.title('การวิเคราะห์ความสัมพันธ์ระหว่างประสบการณ์และรายได้', fontsize=16)
-plt.legend(fontsize=10)
+plt.legend(fontsize=14)
 plt.grid(True, linestyle=':', alpha=0.6)
 plt.show()
 
 # 6. ทำนายรายได้จากประสบการณ์ทำงาน 5 ปี (Forecasting)
-experience_new = np. array([[5]])
+experience_new = np.array([[5]])
 predicted_income = model.predict(experience_new)
 
 print("\n --- ผลการทำนาย --- ")
